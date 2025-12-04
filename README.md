@@ -67,14 +67,69 @@ X, y = make_classification(
     weights=[0.995],  # approximately 0.5% fraud
     random_state=42
 )
+```
+---
+
+## 🛠 Project Phases
+| Phase   | Objective                                                   | Status      |
+| ------- | ----------------------------------------------------------- | ----------- |
+| Phase 1 | Data generation + Baseline Logistic Regression              | ✅ Completed |
+| Phase 2 | XGBoost / LightGBM experimentation                          | ✅ Completed |
+| Phase 3 | Imbalance handling (SMOTE, class weights, threshold tuning) | ✅ Completed |
+| Phase 4 | Explainability with SHAP                                    | ✅ Completed |
+| Phase 5 | Deployment (Streamlit UI for Predict + Explain)             | 🚧 Upcoming |
+
+---
+## ⚙️ Modeling Approach
+
+This project evaluates multiple models to determine the most effective algorithm for detecting rare fraud cases in an imbalanced dataset.
+
+### 🔹 Baseline Model
+- Logistic Regression  
+- Used as the starting point to establish a performance benchmark  
+- Applied class weighting to handle imbalance  
+- Results used to compare improvements from advanced models
+
+### 🔹 Advanced Models Tested
+- Random Forest  
+- LightGBM  
+- **XGBoost (Best Performing Model)**  
+These models were selected because tree-based algorithms typically perform well on structured financial data.
+
+### 🔹 Imbalance Handling Strategies
+
+Imbalanced data is the main challenge in fraud detection. The following strategies were tested:
+
+| Technique | Purpose | Notes |
+|----------|---------|-------|
+| Class Weights | Penalize misclassification of fraud class | Best for first model attempts |
+| SMOTE Oversampling | Create synthetic fraud samples | Applied **only to training split** |
+| Threshold Tuning | Adjust decision cutoff instead of using 0.5 | Optimized using Precision-Recall curve |
+| Ensemble Voting *(optional)* | Combine multiple models | Future work |
+
+### 🔹 Evaluation Metrics
+
+Accuracy is misleading due to dataset imbalance. Instead, these metrics were used:
+
+- **Precision**
+- **Recall**
+- **F1-Score**
+- **Precision-Recall AUC (Primary Metric)**
+- **Recall @ Fixed False Positive Rate**
+
+> 📌 Key Insight:  
+> A classifier predicting everything as "Not Fraud" can achieve >99% accuracy, so accuracy is not meaningful for this problem.
 
 ---
 
-## **🧱 Project Pipeline**
-| Phase       | Description                                                  | Status         |
-| ----------- | ------------------------------------------------------------ | -------------- |
-| **Phase 1** | Baseline model (Logistic Regression)                         | ✅ Done         |
-| **Phase 2** | Advanced modeling (XGBoost, LightGBM)                        | ✅ Done         |
-| **Phase 3** | Imbalanced learning (SMOTE, class weights, threshold tuning) | ✅ Done         |
-| **Phase 4** | Explainability using SHAP                                    | ✅ Done         |
-| **Phase 5** | Streamlit deployment                                         | 🚧 In progress |
+##📈 Explainability (XAI with SHAP)
+SHAP was used for transparency, compliance, and debugging model behavior.
+
+Types of explanations generated:
+
+| Plot Type       | Purpose                       |
+| --------------- | ----------------------------- |
+| Summary Plot    | Global feature contribution   |
+| Dependence Plot | Feature interaction discovery |
+| Waterfall Plot  | Per-transaction breakdown     |
+| Force Plot      | Analyst-friendly reasoning    |
