@@ -13,17 +13,17 @@ The system simulates real-world financial fraud behavior using a highly imbalanc
 
 ## 📚 Table of Contents
 
-- [Overview](#-overview)
-- [Dataset Strategy](#-dataset-strategy)
-- [Project Pipeline](#-project-pipeline)
-- [Modeling Approach](#-modeling-approach)
-- [Explainability (XAI)](#-explainability-xai)
-- [Results](#-results)
-- [Installation](#-installation)
-- [Folder Structure](#-folder-structure)
-- [Future Enhancements](#-future-enhancements)
-- [License](#-license)
-- [Author](#-author)
+- Overview
+- Dataset Strategy
+- Project Pipeline
+- Modeling Approach
+- Explainability (XAI)
+- Results
+- Installation
+- Folder Structure
+- Future Enhancements
+- License
+- Author
 
 ---
 
@@ -191,3 +191,42 @@ streamlit run app.py
 
 ---
 
+---
+
+## 🔮 Future Enhancements
+
+Planned improvements to extend the project:
+
+- 📌 Benchmark with the **Kaggle Credit Card Fraud Dataset**
+- 🏗️ Build a **FastAPI endpoint** for real-time inference
+- 🧠 Add **AutoML experiments** (Optuna tuning, feature selection)
+- 🌐 Deploy the model using:
+  - Streamlit Cloud
+  - HuggingFace Spaces
+  - Render / Railway
+- 📊 Add **model drift monitoring**
+- 🧾 Generate **human-readable SHAP explanations** (compliance reports)
+- 🧪 Experiment with anomaly detection models:
+  - Isolation Forest
+  - Autoencoders
+  - One-Class SVM
+
+---
+
+## 🧾 License
+
+This project is licensed under the **MIT License**.
+
+You are free to use, modify, and distribute this work for personal or commercial purposes as long as the original license is included.
+
+---
+
+## 👤 Author
+
+**Rishika Upadhyay**  
+📍 Machine Learning & Data Science Enthusiast  
+📩 Open for Collaboration & Internship Opportunities  
+
+⭐ If you found this helpful or interesting, please consider giving the repository a **star!**
+
+---
