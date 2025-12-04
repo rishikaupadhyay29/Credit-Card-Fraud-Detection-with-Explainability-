@@ -67,3 +67,14 @@ X, y = make_classification(
     weights=[0.995],  # approximately 0.5% fraud
     random_state=42
 )
+
+---
+
+## **🧱 Project Pipeline**
+| Phase       | Description                                                  | Status         |
+| ----------- | ------------------------------------------------------------ | -------------- |
+| **Phase 1** | Baseline model (Logistic Regression)                         | ✅ Done         |
+| **Phase 2** | Advanced modeling (XGBoost, LightGBM)                        | ✅ Done         |
+| **Phase 3** | Imbalanced learning (SMOTE, class weights, threshold tuning) | ✅ Done         |
+| **Phase 4** | Explainability using SHAP                                    | ✅ Done         |
+| **Phase 5** | Streamlit deployment                                         | 🚧 In progress |
